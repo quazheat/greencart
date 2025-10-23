@@ -1,0 +1,28 @@
+CREATE DATABASE IF NOT EXISTS greencart CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE greencart;
+
+CREATE TABLE IF NOT EXISTS users (
+  id CHAR(36) NOT NULL PRIMARY KEY,
+  username VARCHAR(100) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('user','admin') NOT NULL DEFAULT 'user',
+  status ENUM('active','inactive') NOT NULL DEFAULT 'active',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS products (
+  id CHAR(36) NOT NULL PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  quantity INT NOT NULL DEFAULT 0,
+  price DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  category VARCHAR(80) DEFAULT 'Autre',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NULL DEFAULT NULL,
+  INDEX idx_name (name),
+  INDEX idx_category (category)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS app_meta (
+  k VARCHAR(100) PRIMARY KEY,
+  v TEXT
+) ENGINE=InnoDB;
